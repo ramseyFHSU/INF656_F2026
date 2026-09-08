@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{{TITLE}}</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f5f6f8;
+        color: #222;
+      }
+
+      .container {
+        max-width: 700px;
+        margin: 60px auto;
+        padding: 20px;
+      }
+
+      .product {
+        background: white;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        position: relative;
+      }
+
+      .emoji {
+        font-size: 100px;
+        text-align: center;
+      }
+
+      .price {
+        font-size: 28px;
+        font-weight: bold;
+      }
+
+      .badge {
+        background: #dc2626;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 20px;
+        position: absolute;
+        top: 20px;
+        right: 20px;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      a {
+        display: inline-block;
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <a href="/overview"> ← Back to products </a>
+
+      <article class="product">
+        <span class="badge {{SOLD_OUT_CLASS}}"> Sold out </span>
+
+        <div class="emoji">{{ICON}}</div>
+
+        <h1>{{TITLE}}</h1>
+
+        <p>
+          <strong>From:</strong>
+          {{LOCATION}}
+        </p>
+
+        <p class="price">${{PRICE}}</p>
+
+        <p>{{DESCRIPTION}}</p>
+      </article>
+    </div>
+  </body>
+</html>

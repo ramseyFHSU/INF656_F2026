@@ -1,0 +1,38 @@
+[
+  {
+    "id": 0,
+    "title": "Tiger Coffee Blend",
+    "icon": "☕",
+    "location": "Hays, Kansas",
+    "price": 12.5,
+    "inStock": true,
+    "description": "A smooth medium roast made for busy mornings and study sessions."
+  },
+  {
+    "id": 1,
+    "title": "Prairie Honey",
+    "icon": "🍯",
+    "location": "Western Kansas",
+    "price": 8.75,
+    "inStock": true,
+    "description": "Local wildflower honey with a mild floral flavor."
+  },
+  {
+    "id": 2,
+    "title": "Sunflower Granola",
+    "icon": "🥣",
+    "location": "Salina, Kansas",
+    "price": 6.25,
+    "inStock": false,
+    "description": "Crunchy oats, sunflower seeds, and dried fruit in a simple snack mix."
+  },
+  {
+    "id": 3,
+    "title": "Apple Cider",
+    "icon": "🍎",
+    "location": "Wichita, Kansas",
+    "price": 5.5,
+    "inStock": true,
+    "description": "Fresh apple cider with no artificial flavoring."
+  }
+]

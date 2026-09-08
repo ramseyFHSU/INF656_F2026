@@ -1,0 +1,4 @@
+[
+  { "id": 1, "title": "Robotics Demo", "room": "STEM 101" },
+  { "id": 2, "title": "AI Workshop", "room": "Union 101" }
+]

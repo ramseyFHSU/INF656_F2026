@@ -1,0 +1,38 @@
+<a
+  href="/item?id={{ID}}"
+  style="
+    text-decoration: none;
+    color: inherit;
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    display: block;
+  "
+  ><span
+    class="badge {{SOLD_OUT_CLASS}}"
+    style="
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: #dc2626;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+    "
+    >SOLD OUT</span
+  >
+  <style>
+    .hidden {
+      display: none;
+    }
+  </style>
+
+  <div class="font-size: 60px">{{ICON}}</div>
+
+  <h2>{{TITLE}}</h2>
+  <p>From {{LOCATION}}</p>
+  <strong> ${{PRICE}} </strong>
+</a>

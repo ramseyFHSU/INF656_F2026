@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Market</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f5f6f8;
+        color: #222;
+      }
+
+      header {
+        background: #1f2937;
+        color: white;
+        padding: 40px 20px;
+        text-align: center;
+      }
+
+      header h1 {
+        margin-bottom: 8px;
+      }
+
+      .product-grid {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 0 20px;
+
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Campus Market</h1>
+      <p>Products generated dynamically with NodeJS</p>
+    </header>
+    <main class="procut-grid">{{PRODUCT_CARDS}}</main>
+  </body>
+</html>
