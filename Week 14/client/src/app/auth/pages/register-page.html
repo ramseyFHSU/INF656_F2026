@@ -1,0 +1,139 @@
+<section class="auth-page" aria-labelledby="register-heading">
+  <div class="auth-panel">
+    <p class="eyebrow">Account access</p>
+    <h1 id="register-heading">Create an account</h1>
+    <p class="auth-intro">Create an account to manage your own products.</p>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-field">
+        <label for="full-name">Full name</label>
+        <input
+          id="full-name"
+          type="text"
+          maxlength="100"
+          formControlName="fullName"
+          autocomplete="name"
+          [attr.aria-invalid]="form.controls.fullName.touched && form.controls.fullName.invalid"
+          [attr.aria-describedby]="
+            form.controls.fullName.touched && form.controls.fullName.invalid
+              ? 'full-name-error'
+              : null
+          "
+        />
+        @if (form.controls.fullName.touched && form.controls.fullName.hasError('required')) {
+          <p class="field-error" id="full-name-error">Enter your name.</p>
+        } @else if (
+          form.controls.fullName.touched && form.controls.fullName.hasError('minlength')
+        ) {
+          <p class="field-error" id="full-name-error">Name must contain at least two characters.</p>
+        } @else if (
+          form.controls.fullName.touched && form.controls.fullName.hasError('maxlength')
+        ) {
+          <p class="field-error" id="full-name-error">
+            Name must contain no more than 100 characters.
+          </p>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="register-email">Email address</label>
+        <input
+          id="register-email"
+          type="email"
+          maxlength="254"
+          formControlName="email"
+          autocomplete="email"
+          [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
+          [attr.aria-describedby]="
+            form.controls.email.touched && form.controls.email.invalid
+              ? 'register-email-error'
+              : null
+          "
+        />
+        @if (form.controls.email.touched && form.controls.email.hasError('required')) {
+          <p class="field-error" id="register-email-error">Enter your email address.</p>
+        } @else if (form.controls.email.touched && form.controls.email.hasError('email')) {
+          <p class="field-error" id="register-email-error">
+            Enter an email address in the correct format.
+          </p>
+        } @else if (form.controls.email.touched && form.controls.email.hasError('maxlength')) {
+          <p class="field-error" id="register-email-error">
+            Email must contain no more than 254 characters.
+          </p>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="register-password">Password</label>
+        <input
+          id="register-password"
+          type="password"
+          maxlength="128"
+          formControlName="password"
+          autocomplete="new-password"
+          [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid"
+          [attr.aria-describedby]="
+            form.controls.password.touched && form.controls.password.invalid
+              ? 'register-password-error'
+              : null
+          "
+        />
+        @if (form.controls.password.touched && form.controls.password.hasError('required')) {
+          <p class="field-error" id="register-password-error">Enter a password.</p>
+        } @else if (
+          form.controls.password.touched && form.controls.password.hasError('minlength')
+        ) {
+          <p class="field-error" id="register-password-error">
+            Use at least eight characters for this lesson.
+          </p>
+        } @else if (
+          form.controls.password.touched && form.controls.password.hasError('maxlength')
+        ) {
+          <p class="field-error" id="register-password-error">Use no more than 128 characters.</p>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="confirm-password">Confirm password</label>
+        <input
+          id="confirm-password"
+          type="password"
+          maxlength="128"
+          formControlName="confirmPassword"
+          autocomplete="new-password"
+          [attr.aria-invalid]="
+            form.controls.confirmPassword.touched &&
+            (form.controls.confirmPassword.invalid || form.hasError('passwordMismatch'))
+          "
+          [attr.aria-describedby]="
+            form.controls.confirmPassword.touched &&
+            (form.controls.confirmPassword.invalid || form.hasError('passwordMismatch'))
+              ? 'confirm-password-error'
+              : null
+          "
+        />
+        @if (
+          form.controls.confirmPassword.touched &&
+          form.controls.confirmPassword.hasError('required')
+        ) {
+          <p class="field-error" id="confirm-password-error">Confirm your password.</p>
+        } @else if (form.controls.confirmPassword.touched && form.hasError('passwordMismatch')) {
+          <p class="field-error" id="confirm-password-error">The passwords do not match.</p>
+        }
+      </div>
+
+      <button class="auth-button" type="submit" [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'Submitting…' : 'Create account' }}
+      </button>
+    </form>
+
+    @if (errorMessage()) {
+      <p class="status-message error-message" role="alert">{{ errorMessage() }}</p>
+    }
+
+    <p class="auth-switch">Already have an account? <a routerLink="/sign-in">Sign in</a></p>
+    <p class="demo-note">
+      Your products will be private to this account. Use a test account for this class project.
+    </p>
+  </div>
+</section>

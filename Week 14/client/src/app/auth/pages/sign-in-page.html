@@ -1,0 +1,56 @@
+<section class="auth-page" aria-labelledby="sign-in-heading">
+  <div class="auth-panel">
+    <p class="eyebrow">Account access</p>
+    <h1 id="sign-in-heading">Sign in</h1>
+    <p class="auth-intro">Enter your email and password to continue.</p>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-field">
+        <label for="sign-in-email">Email address</label>
+        <input
+          id="sign-in-email"
+          type="email"
+          maxlength="254"
+          formControlName="email"
+          autocomplete="username"
+          [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
+          [attr.aria-describedby]="form.controls.email.touched && form.controls.email.invalid ? 'sign-in-email-error' : null"
+        />
+        @if (form.controls.email.touched && form.controls.email.hasError('required')) {
+          <p class="field-error" id="sign-in-email-error">Enter your email address.</p>
+        } @else if (form.controls.email.touched && form.controls.email.hasError('email')) {
+          <p class="field-error" id="sign-in-email-error">Enter an email address in the correct format.</p>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="sign-in-password">Password</label>
+        <input
+          id="sign-in-password"
+          type="password"
+          maxlength="128"
+          formControlName="password"
+          autocomplete="current-password"
+          [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid"
+          [attr.aria-describedby]="form.controls.password.touched && form.controls.password.invalid ? 'sign-in-password-error' : null"
+        />
+        @if (form.controls.password.touched && form.controls.password.hasError('required')) {
+          <p class="field-error" id="sign-in-password-error">Enter your password.</p>
+        } @else if (form.controls.password.touched && form.controls.password.hasError('maxlength')) {
+          <p class="field-error" id="sign-in-password-error">Use no more than 128 characters.</p>
+        }
+      </div>
+
+      <button class="auth-button" type="submit" [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'Submitting…' : 'Sign in' }}
+      </button>
+    </form>
+
+    @if (errorMessage()) {
+      <p class="status-message error-message" role="alert">{{ errorMessage() }}</p>
+    }
+
+    <p class="auth-switch">New to the app? <a routerLink="/register">Create an account</a></p>
+    <p class="demo-note">Sign in to open the product application and view the products saved to your account.</p>
+  </div>
+</section>

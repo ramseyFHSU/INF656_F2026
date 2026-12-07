@@ -1,0 +1,38 @@
+<a class="back-link" routerLink="/products">← Back to products</a>
+
+@if (isLoading()) {
+  <section class="message-card" aria-live="polite">
+    <span class="spinner" aria-hidden="true"></span>
+    <p>Loading product...</p>
+  </section>
+} @else if (errorMessage()) {
+  <section class="message-card error-card" role="alert">
+    <h1>Could not load this product</h1>
+    <p>{{ errorMessage() }}</p>
+    <div class="page-actions">
+      <button class="secondary-button" type="button" (click)="loadProduct()">Try again</button>
+      <a class="plain-link" routerLink="/products">Return to products</a>
+    </div>
+  </section>
+} @else if (product(); as item) {
+  <article class="detail-card">
+    <div class="detail-topline">
+      <span class="product-icon" aria-hidden="true">{{ item.icon || '📦' }}</span>
+      <span class="stock-badge" [ngClass]="{ 'out-of-stock': item.inStock === false }">
+        {{ item.inStock === false ? 'Out of stock' : 'In stock' }}
+      </span>
+    </div>
+    <p class="eyebrow">Product details</p>
+    <h1>{{ item.title }}</h1>
+    <p class="detail-location">{{ item.location }}</p>
+    @if (item.description) {
+      <p class="detail-description">{{ item.description }}</p>
+    }
+    <p class="detail-price">{{ item.price | currency: 'USD' }}</p>
+    <p class="id-line">Product ID: <code>{{ item._id }}</code></p>
+    <div class="page-actions">
+      <a class="primary-link" [routerLink]="['/products', item._id, 'edit']">Edit product</a>
+      <a class="plain-link" routerLink="/products">Back to catalog</a>
+    </div>
+  </article>
+}

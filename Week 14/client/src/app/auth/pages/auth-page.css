@@ -1,0 +1,136 @@
+.auth-page {
+  min-height: 58vh;
+  display: grid;
+  place-items: center;
+  padding: 12px 0;
+}
+
+.auth-panel {
+  width: min(100%, 520px);
+  padding: clamp(24px, 5vw, 40px);
+  background: #fff;
+  border: 1px solid #e1e1de;
+  border-top: 4px solid #fdb913;
+  border-radius: 14px;
+  box-shadow: 0 14px 36px rgb(21 21 21 / 8%);
+}
+
+.auth-panel h1 {
+  margin: 0;
+  color: #151515;
+  font-size: clamp(1.8rem, 5vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.auth-intro {
+  margin: 10px 0 26px;
+  color: #626262;
+  line-height: 1.5;
+}
+
+.form-field {
+  margin-bottom: 18px;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 7px;
+  color: #252525;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.form-field input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  color: #171717;
+  background: #fff;
+  border: 1px solid #999;
+  border-radius: 7px;
+  font: inherit;
+}
+
+.form-field input:focus-visible {
+  outline: 3px solid #fdb913;
+  outline-offset: 2px;
+}
+
+.form-field input[aria-invalid='true'] {
+  border-color: #a12d2d;
+}
+
+.field-error {
+  margin: 6px 0 0;
+  color: #a12d2d;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.auth-button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 4px;
+  padding: 11px 16px;
+  color: #fff;
+  background: #151515;
+  border: 0;
+  border-radius: 7px;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.auth-button:hover:not(:disabled) {
+  background: #333;
+}
+
+.auth-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.status-message {
+  margin: 16px 0 0;
+  padding: 12px;
+  border-radius: 7px;
+  line-height: 1.45;
+}
+
+.success-message {
+  color: #195b2d;
+  background: #eef8f0;
+  border: 1px solid #91c6a3;
+}
+
+.error-message {
+  color: #7b1e1e;
+  background: #fff2f2;
+  border: 1px solid #d6a1a1;
+}
+
+.auth-switch {
+  margin: 20px 0 0;
+  color: #555;
+  text-align: center;
+}
+
+.auth-switch a {
+  color: #755400;
+  font-weight: 750;
+  text-underline-offset: 0.15em;
+}
+
+.demo-note {
+  margin: 14px 0 0;
+  color: #686868;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .auth-panel {
+    box-shadow: none;
+  }
+}

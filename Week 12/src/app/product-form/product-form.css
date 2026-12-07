@@ -1,0 +1,169 @@
+:host {
+  display: block;
+}
+
+.form-section {
+  margin-bottom: 42px;
+  padding: 26px;
+  border: 1px solid #deded9;
+  border-top: 5px solid #fdb913;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 4%);
+}
+
+.section-heading {
+  margin-bottom: 18px;
+}
+
+.section-heading h2 {
+  margin: 0 0 5px;
+  font-size: 1.35rem;
+}
+
+.section-heading p {
+  margin: 0;
+  color: #666;
+  font-size: 0.92rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+
+.form-field {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+}
+
+.form-field label {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.required-label {
+  margin-left: 5px;
+  color: #666;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  border: 1px solid #bcbcb7;
+  border-radius: 7px;
+  padding: 10px 11px;
+  color: #171717;
+  background: #fff;
+  font: inherit;
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.checkbox-field input {
+  width: 18px;
+  height: 18px;
+  accent-color: #111;
+}
+
+.field-error {
+  color: #9f1239;
+  font-size: 0.82rem;
+}
+
+.form-message {
+  margin: 16px 0 0;
+  padding: 11px 13px;
+  border-radius: 7px;
+  font-size: 0.92rem;
+}
+
+.error-message {
+  color: #8f1234;
+  background: #fff0f2;
+}
+
+.success-message {
+  color: #155d35;
+  background: #edf8f0;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #fdb913;
+  outline-offset: 2px;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.primary-button {
+  padding: 11px 16px;
+  color: #111;
+  background: #fdb913;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: #e5a700;
+}
+
+.plain-button {
+  padding: 9px 13px;
+  color: #171717;
+  background: #efefed;
+}
+
+.plain-button:hover:not(:disabled) {
+  background: #e3e3df;
+}
+
+@media (max-width: 640px) {
+  .form-section {
+    padding: 19px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+}

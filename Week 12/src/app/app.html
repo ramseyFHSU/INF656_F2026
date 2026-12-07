@@ -1,0 +1,23 @@
+<main class="page-shell">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Week 2 · Angular and Express</p>
+      <h1>Product Catalog</h1>
+      <p class="intro">Add a product or update one through the Express and MongoDB API.</p>
+    </div>
+  </header>
+
+  <app-product-form
+    [productToEdit]="editingProduct()"
+    (productSaved)="onProductSaved()"
+    (editCancelled)="cancelEdit()"
+  />
+
+  <app-product-list
+    [products]="products()"
+    [isLoading]="isLoading()"
+    [errorMessage]="errorMessage()"
+    (refreshRequested)="loadProducts()"
+    (editRequested)="startEditing($event)"
+  />
+</main>

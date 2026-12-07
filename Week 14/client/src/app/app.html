@@ -1,0 +1,35 @@
+<div class="app-frame">
+  @if (auth.currentUser(); as user) {
+    <header class="site-header">
+      <a class="brand" routerLink="/products" aria-label="FHSU Products home">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>FHSU Products</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a routerLink="/products">Products</a>
+        <a routerLink="/products/new">Add product</a>
+        <span class="nav-user">Hi, {{ user.fullName }}</span>
+        <button class="nav-button" type="button" (click)="signOut()">Sign out</button>
+      </nav>
+    </header>
+  } @else {
+    <header class="site-header auth-header">
+      <a class="brand" routerLink="/sign-in" aria-label="FHSU Products sign in">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>FHSU Products</span>
+      </a>
+      <nav class="main-nav" aria-label="Account navigation">
+        <a routerLink="/sign-in">Sign in</a>
+        <a class="nav-action" routerLink="/register">Register</a>
+      </nav>
+    </header>
+  }
+  <main class="page-shell">
+    <router-outlet />
+  </main>
+  @if (auth.currentUser()) {
+    <footer class="site-footer">
+      Your products are private to your signed-in account.
+    </footer>
+  }
+</div>

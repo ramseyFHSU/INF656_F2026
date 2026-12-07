@@ -1,0 +1,64 @@
+<section class="products-section" aria-labelledby="products-heading">
+  <div class="section-heading list-heading">
+    <div>
+      <h2 id="products-heading">Products</h2>
+      <p>Choose Edit on a card to load its values into the form.</p>
+    </div>
+    <div class="list-actions">
+      <span class="count-badge">
+        {{ products.length }} {{ products.length === 1 ? 'item' : 'items' }}
+      </span>
+      <button
+        class="secondary-button"
+        type="button"
+        [disabled]="isLoading"
+        (click)="refreshRequested.emit()"
+      >
+        {{ isLoading ? 'Loading...' : 'Refresh Products' }}
+      </button>
+    </div>
+  </div>
+
+  @if (isLoading && products.length === 0) {
+    <section class="message-card" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <p>Loading products...</p>
+    </section>
+  } @else if (errorMessage) {
+    <section class="message-card error-card" role="alert">
+      <h3>Could not load products</h3>
+      <p>{{ errorMessage }}</p>
+      <button class="plain-button" type="button" (click)="refreshRequested.emit()">
+        Try again
+      </button>
+    </section>
+  } @else if (products.length === 0) {
+    <section class="message-card" aria-live="polite">
+      <h3>No products yet</h3>
+      <p>Add the first product using the form above.</p>
+    </section>
+  } @else {
+    <div class="product-grid">
+      @for (product of products; track product._id) {
+        <article class="product-card">
+          <div class="product-topline">
+            <span class="product-icon" aria-hidden="true">{{ product.icon || '📦' }}</span>
+            <span class="stock-badge" [ngClass]="{ 'out-of-stock': product.inStock === false }">
+              {{ product.inStock === false ? 'Out of stock' : 'In stock' }}
+            </span>
+          </div>
+
+          <h3>{{ product.title }}</h3>
+          <p class="location">{{ product.location }}</p>
+          @if (product.description) {
+            <p class="description">{{ product.description }}</p>
+          }
+          <p class="price">{{ product.price | currency: 'USD' }}</p>
+          <button class="edit-button" type="button" (click)="editRequested.emit(product)">
+            Edit product
+          </button>
+        </article>
+      }
+    </div>
+  }
+</section>
