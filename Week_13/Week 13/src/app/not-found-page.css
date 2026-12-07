@@ -1,0 +1,33 @@
+.not-found {
+  max-width: 620px;
+  margin: 72px auto;
+  padding: 36px;
+  border: 1px solid #deded9;
+  border-top: 5px solid #fdb913;
+  border-radius: 12px;
+  background: #fff;
+}
+.eyebrow {
+  color: #6b5a1d;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+}
+p {
+  color: #626262;
+}
+.primary-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 11px 16px;
+  border-radius: 8px;
+  color: #111;
+  background: #fdb913;
+  font-weight: 750;
+  text-decoration: none;
+}

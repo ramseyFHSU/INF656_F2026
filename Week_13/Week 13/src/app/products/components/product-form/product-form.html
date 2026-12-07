@@ -1,0 +1,77 @@
+<section class="form-section" aria-labelledby="form-heading">
+  <div class="section-heading">
+    <h2 id="form-heading">{{ productToEdit ? 'Edit product' : 'Add a product' }}</h2>
+    @if (productToEdit) {
+      <p>Update the fields and save your changes.</p>
+    } @else {
+      <p>Enter product details. The database creates the product ID.</p>
+    }
+  </div>
+
+  <form
+    [formGroup]="productForm"
+    (ngSubmit)="saveProduct()"
+    (input)="clearMessages()"
+    (change)="clearMessages()"
+    novalidate
+  >
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="title">Product title <span class="required-label">Required</span></label>
+        <input id="title" type="text" formControlName="title" autocomplete="off" />
+        @if (productForm.controls.title.touched && productForm.controls.title.hasError('required')) {
+          <small class="field-error">Enter a product title.</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="location">Location <span class="required-label">Required</span></label>
+        <input id="location" type="text" formControlName="location" autocomplete="off" />
+        @if (productForm.controls.location.touched && productForm.controls.location.hasError('required')) {
+          <small class="field-error">Enter a location.</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="price">Price</label>
+        <input id="price" type="number" min="0" step="0.01" formControlName="price" />
+        @if (productForm.controls.price.touched && productForm.controls.price.hasError('min')) {
+          <small class="field-error">Price must be zero or more.</small>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="icon">Icon or emoji</label>
+        <input id="icon" type="text" formControlName="icon" maxlength="8" />
+      </div>
+
+      <div class="form-field full-width">
+        <label for="description">Description</label>
+        <textarea id="description" rows="3" formControlName="description"></textarea>
+      </div>
+
+      <label class="checkbox-field" for="inStock">
+        <input id="inStock" type="checkbox" formControlName="inStock" />
+        <span>Product is in stock</span>
+      </label>
+    </div>
+
+    @if (errorMessage()) {
+      <p class="form-message error-message" role="alert">{{ errorMessage() }}</p>
+    }
+    @if (successMessage()) {
+      <p class="form-message success-message" role="status">{{ successMessage() }}</p>
+    }
+
+    <div class="form-actions">
+      <button class="primary-button" type="submit" [disabled]="isSaving()">
+        {{ isSaving() ? 'Saving...' : productToEdit ? 'Save changes' : 'Add product' }}
+      </button>
+      @if (productToEdit) {
+        <button class="plain-button" type="button" [disabled]="isSaving()" (click)="cancelEdit()">
+          Cancel edit
+        </button>
+      }
+    </div>
+  </form>
+</section>

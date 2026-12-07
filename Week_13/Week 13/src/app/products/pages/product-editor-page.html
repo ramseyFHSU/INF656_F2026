@@ -1,0 +1,23 @@
+<a class="back-link" routerLink="/products">← Back to products</a>
+
+@if (isLoading()) {
+  <section class="message-card" aria-live="polite">
+    <span class="spinner" aria-hidden="true"></span>
+    <p>Loading product for editing...</p>
+  </section>
+} @else if (errorMessage()) {
+  <section class="message-card error-card" role="alert">
+    <h1>Could not open the edit form</h1>
+    <p>{{ errorMessage() }}</p>
+    <div class="page-actions">
+      <button class="secondary-button" type="button" (click)="loadProduct()">Try again</button>
+      <a class="plain-link" routerLink="/products">Return to products</a>
+    </div>
+  </section>
+} @else {
+  <app-product-form
+    [productToEdit]="productToEdit()"
+    (productSaved)="onProductSaved()"
+    (editCancelled)="onEditCancelled()"
+  />
+}

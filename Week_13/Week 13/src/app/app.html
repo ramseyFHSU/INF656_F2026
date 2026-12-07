@@ -1,0 +1,18 @@
+<div class="app-frame">
+  <header class="site-header">
+    <a class="brand" routerLink="/products" aria-label="FHSU Products home">
+      <span class="brand-mark" aria-hidden="true">F</span>
+      <span>FHSU Products</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a routerLink="/products">Products</a>
+      <a class="nav-action" routerLink="/products/new">Add product</a>
+    </nav>
+  </header>
+  <main class="page-shell">
+    <router-outlet />
+  </main>
+  <footer class="site-footer">
+    Angular product catalog connected to the Express and MongoDB API
+  </footer>
+</div>

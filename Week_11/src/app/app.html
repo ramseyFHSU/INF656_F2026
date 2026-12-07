@@ -1,0 +1,63 @@
+<main class="page-shell">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">MEAN Stack · Week 1</p>
+      <h1>Product catalog</h1>
+      <p class="intro">Products loaded from the Express and MongoDB API.</p>
+    </div>
+
+    <button class="refresh-button" type="button" [disabled]="isLoading" (click)="loadProducts()">
+      {{ isLoading ? 'Loading…' : 'Refresh products' }}
+    </button>
+  </header>
+
+  @if (isLoading && products.length === 0) {
+    <section class="message-card" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <p>Loading products…</p>
+    </section>
+  } @else if (errorMessage) {
+    <section class="message-card error-card" role="alert">
+      <h2>Could not load products</h2>
+      <p>{{ errorMessage }}</p>
+      <button class="text-button" type="button" (click)="loadProducts()">Try again</button>
+    </section>
+  } @else if (products.length === 0) {
+    <section class="message-card" aria-live="polite">
+      <h2>No products yet</h2>
+      <p>The API responded successfully, but its products collection is empty.</p>
+    </section>
+  } @else {
+    <section aria-labelledby="products-heading">
+      <div class="section-heading">
+        <h2 id="products-heading">Products</h2>
+        <span class="count-badge">{{ products.length }} items</span>
+      </div>
+
+      <div class="product-grid">
+        @for (product of products; track product._id) {
+          <article class="product-card">
+            <div class="product-topline">
+              <span class="product-icon" aria-hidden="true">{{ product.icon || '📦' }}</span>
+              <span class="stock-badge" [ngClass]="{ 'out-of-stock': product.inStock === false }">
+                {{ product.inStock === false ? 'Out of stock' : 'In stock' }}
+              </span>
+            </div>
+
+            <h3>{{ product.title }}</h3>
+            <p class="location">{{ product.location }}</p>
+            @if (product.description) {
+              <p class="description">{{ product.description }}</p>
+            }
+            <p class="price">{{ product.price | currency: 'USD' }}</p>
+            <p class="id-line">
+              ID: <code>{{ product._id }}</code>
+            </p>
+          </article>
+        }
+      </div>
+    </section>
+  }
+</main>
+
+<!-- <router-outlet /> -->
